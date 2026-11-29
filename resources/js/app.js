@@ -9,3 +9,4 @@ window.lucide = {
 };
 
 import './confirmation-modal';
+import './guest-motion';

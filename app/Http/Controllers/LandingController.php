@@ -21,8 +21,16 @@ class LandingController extends Controller
             'jumlahBalita' => Balita::count(),
             'jumlahResep' => Mpasi::count(),
             'jumlahArtikel' => Informasi::count(),
-            'resepTerbaru' => Mpasi::orderByDesc('created_at')->orderByDesc('id_resep')->limit(6)->get(),
-            'artikelTerbaru' => Informasi::orderByDesc('created_at')->orderByDesc('id_informasi')->limit(4)->get(),
+            'resepTerbaru' => Mpasi::orderByDesc('created_at')
+                ->orderByDesc('id_resep')
+                ->paginate(6, ['*'], 'resep_page')
+                ->withQueryString()
+                ->fragment('resep-mpasi'),
+            'artikelTerbaru' => Informasi::orderByDesc('created_at')
+                ->orderByDesc('id_informasi')
+                ->paginate(4, ['*'], 'artikel_page')
+                ->withQueryString()
+                ->fragment('informasi-kesehatan'),
         ]);
     }
 

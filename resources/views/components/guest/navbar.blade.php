@@ -1,110 +1,72 @@
-<header class="sg-navbar fixed top-0 inset-x-0 z-50 bg-white border-b border-pink-100">
-  <div class="max-w-300 mx-auto px-4 md:px-8 lg:px-12 h-20 flex items-center justify-between">
-    <a href="{{ url('/') }}" class="flex items-center py-1" aria-label="StuntGuard Jember - Beranda">
-      <img src="{{ asset('images/logo-stuntguard-panjang.png') }}" alt="StuntGuard Jember" class="h-12 sm:h-14 md:h-16 w-auto max-w-55 sm:max-w-70 md:max-w-[320px] object-contain">
-    </a>
-    <nav id="desktopNav" class="hidden md:flex items-center gap-7 text-sm font-semibold text-stone-600">
-      <a data-guest-section="beranda" href="{{ route('home') }}#beranda" class="hover:text-pink-600 transition-colors">Beranda</a>
-      <a data-guest-section="kalkulator-widget" href="{{ route('home') }}#kalkulator-widget" class="hover:text-pink-600 transition-colors">Kalkulator Gizi</a>
-      <a data-guest-section="resep-mpasi" href="{{ route('home') }}#resep-mpasi" class="hover:text-pink-600 transition-colors">Resep MPASI</a>
-      <a data-guest-section="informasi-kesehatan" href="{{ route('home') }}#informasi-kesehatan" class="hover:text-pink-600 transition-colors">Edukasi Kesehatan</a>
-    </nav>
-    <div class="hidden md:flex items-center gap-2.5">
-      @guest
-        <a href="{{ route('login') }}" class="sg-admin-login">Masuk Admin</a>
-      @else
-        @if(auth()->user()->role === 'Admin')
-          <a href="{{ route('dashboardAdmin') }}" class="text-sm font-bold bg-pink-600 hover:bg-pink-700 text-white px-5 py-2 rounded-full">Dashboard Admin</a>
-        @endif      
-      @endguest
+@php
+    $isHome = request()->is('/');
+    $homePrefix = $isHome ? '' : url('/');
+@endphp
+
+<header id="siteNavbar" class="sg-navbar fixed top-0 inset-x-0 z-50 px-3 sm:px-6">
+    <div class="sg-nav-pill flex items-center justify-between gap-4">
+        {{-- Brand (Gunakan path logo dari public asset project) --}}
+        <a href="{{ $isHome ? '#beranda' : url('/') }}"
+           class="inline-flex shrink-0 items-center gap-2.5 rounded-lg"
+           aria-label="StuntGuard Jember - Beranda">
+            <img src="{{ asset('images/logo-16.9.png') }}" alt="Logo StuntGuard Jember">
+            <span class="sg-brand-location">Jember</span>
+        </a>
+
+        {{-- Desktop Navigation --}}
+        <nav id="desktopNav" class="hidden md:flex items-center gap-6 lg:gap-7" aria-label="Navigasi utama">
+            <a href="{{ $homePrefix }}#beranda"
+               data-guest-section="beranda"
+               @if ($isHome) aria-current="page" @endif
+               class="text-sm font-semibold">Beranda</a>
+
+            <a href="{{ $homePrefix }}#kalkulator-widget"
+               data-guest-section="kalkulator-widget"
+               class="text-sm font-semibold">Kalkulator Gizi</a>
+
+            <a href="{{ $isHome ? '#resep-mpasi' : route('public.resep.index') }}"
+               data-guest-section="resep-mpasi"
+               @if (request()->routeIs('public.resep.*')) aria-current="page" @endif
+               class="text-sm font-semibold">Resep MPASI</a>
+
+            <a href="{{ $isHome ? '#informasi-kesehatan' : route('public.informasi.index') }}"
+               data-guest-section="informasi-kesehatan"
+               @if (request()->routeIs('public.informasi.*')) aria-current="page" @endif
+               class="text-sm font-semibold">Edukasi Kesehatan</a>
+        </nav>
+
+        {{-- Right Actions --}}
+        <div class="flex items-center gap-2.5">
+            <a href="{{ route('login') }}" class="sg-admin-login hidden md:inline-flex">
+                Masuk Admin
+            </a>
+
+            <button id="mobileMenuButton"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="mobileNav"
+                    aria-label="Buka menu navigasi"
+                    class="inline-flex md:hidden h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-pink-200/80 bg-[#fffdfa] text-stone-700 hover:text-pink-600 transition-colors cursor-pointer shadow-2xs">
+                <span id="iconMenuOpen" class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+                <span id="iconMenuClose" class="material-symbols-outlined text-[24px]" aria-hidden="true">close</span>
+            </button>
+        </div>
     </div>
-    <button id="mobileMenuButton" type="button" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-pink-100 text-pink-700" aria-controls="mobileNav" aria-label="Buka menu" aria-expanded="false">
-      <span class="material-symbols-outlined">menu</span>
-    </button>
-  </div>
-  <nav id="mobileNav" class="hidden md:hidden bg-white border-t border-pink-100 px-5 py-4 space-y-3 text-sm font-semibold text-stone-700">
-    <a data-guest-section="beranda" class="block py-1 hover:text-pink-600" href="{{ route('home') }}#beranda">Beranda</a>
-    <a data-guest-section="kalkulator-widget" class="block py-1 hover:text-pink-600" href="{{ route('home') }}#kalkulator-widget">Kalkulator Gizi</a>
-    <a data-guest-section="resep-mpasi" class="block py-1 hover:text-pink-600" href="{{ route('home') }}#resep-mpasi">Resep MPASI</a>
-    <a data-guest-section="informasi-kesehatan" class="block py-1 hover:text-pink-600" href="{{ route('home') }}#informasi-kesehatan">Edukasi Kesehatan</a>
-    @guest
-      <a href="{{ route('login') }}" class="sg-admin-login">Masuk Admin</a>
-    @else
-        @if(auth()->user()->role === 'Admin')
-          <a href="{{ route('dashboardAdmin') }}" class="inline-block bg-pink-600 text-white px-4 py-2 rounded-full">Dashboard Admin</a>
-        @endif
-@endguest
-  </nav>
+
+    {{-- Mobile Drawer --}}
+    <div id="mobileNav"
+         class="hidden pointer-events-auto mx-auto mt-2.5 w-full max-w-240 rounded-2xl border p-5 shadow-lg">
+        <nav class="flex flex-col gap-1" aria-label="Navigasi mobile">
+            <a href="{{ $homePrefix }}#beranda" data-guest-section="beranda" class="text-sm font-semibold">Beranda</a>
+            <a href="{{ $homePrefix }}#kalkulator-widget" data-guest-section="kalkulator-widget" class="text-sm font-semibold">Kalkulator Gizi</a>
+            <a href="{{ $isHome ? '#resep-mpasi' : route('public.resep.index') }}" data-guest-section="resep-mpasi" class="text-sm font-semibold">Resep MPASI</a>
+            <a href="{{ $isHome ? '#informasi-kesehatan' : route('public.informasi.index') }}" data-guest-section="informasi-kesehatan" class="text-sm font-semibold">Edukasi Kesehatan</a>
+        </nav>
+        <div class="mt-4 border-t border-[#eadedb] pt-4">
+            <a href="{{ route('login') }}"
+               class="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-pink-600 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-pink-700">
+                Masuk Admin
+            </a>
+        </div>
+    </div>
 </header>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const toggle = document.getElementById('mobileMenuButton');
-  const menu = document.getElementById('mobileNav');
-  const links = document.querySelectorAll('[data-guest-section]');
-  const sections = ['beranda', 'kalkulator-widget', 'resep-mpasi', 'informasi-kesehatan'];
-  const isHome = @json(request()->routeIs('home'));
-  const isRecipe = @json(request()->routeIs('public.resep.*'));
-  const isInformation = @json(request()->routeIs('public.informasi.*'));
-
-  function setActive(section) {
-    links.forEach(link => {
-      const active = link.dataset.guestSection === section;
-      link.classList.toggle('text-pink-700', active);
-      link.classList.toggle('font-bold', active);
-      link.classList.toggle('text-stone-600', !active && link.closest('#desktopNav') !== null);
-      link.classList.toggle('text-stone-700', !active && link.closest('#mobileNav') !== null);
-      if (active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  }
-
-  if (isHome) {
-    let scheduled = false;
-    const updateActive = () => {
-      scheduled = false;
-      let current = 'beranda';
-      // Navigasi mengikuti section yang sudah melewati area di bawah navbar.
-      const threshold = 140;
-      for (const id of sections) {
-        const element = document.getElementById(id);
-        if (element && element.getBoundingClientRect().top <= threshold) current = id;
-      }
-      setActive(current);
-    };
-    const scheduleUpdate = () => {
-      if (!scheduled) {
-        scheduled = true;
-        requestAnimationFrame(updateActive);
-      }
-    };
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate);
-    window.addEventListener('hashchange', scheduleUpdate);
-    links.forEach(link => link.addEventListener('click', () => {
-      setActive(link.dataset.guestSection);
-      setTimeout(scheduleUpdate, 450);
-    }));
-    scheduleUpdate();
-  } else if (isRecipe) {
-    setActive('resep-mpasi');
-  } else if (isInformation) {
-    setActive('informasi-kesehatan');
-  } else {
-    setActive(null);
-  }
-
-  if (toggle && menu) {
-    const close = () => {
-      menu.classList.add('hidden');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.querySelector('.material-symbols-outlined').textContent = 'menu';
-    };
-    toggle.addEventListener('click', () => {
-      const closed = menu.classList.toggle('hidden');
-      toggle.setAttribute('aria-expanded', String(!closed));
-      toggle.querySelector('.material-symbols-outlined').textContent = closed ? 'menu' : 'close';
-    });
-    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', close));
-  }
-});
-</script>

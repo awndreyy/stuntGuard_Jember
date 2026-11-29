@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo_lingkaran.png') }}?v=2">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo_lingkaran.png') }}?v=2">
     <meta name="description" content="StuntGuard Jember: edukasi tumbuh kembang anak, informasi kesehatan, dan resep MPASI.">
     <title>@yield('title', 'StuntGuard Jember - Pemantauan Gizi Balita')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])

@@ -121,7 +121,7 @@
 
         <!-- Preview Footer -->
         <div class="px-5 py-3 bg-stone-50 border-t border-stone-100 flex items-center justify-end gap-2 shrink-0">
-            <button type="button" onclick="closePreviewModal()" class="px-4 py-2 bg-brand hover:bg-brand-hover text-white font-semibold rounded-xl text-xs transition-colors cursor-pointer">
+            <button type="button" onclick="closePreviewModal()" class="px-4 py-2 bg-brand hover:bg-brand/80 text-white font-semibold rounded-xl text-xs transition-colors cursor-pointer">
                 Tutup Preview
             </button>
         </div>

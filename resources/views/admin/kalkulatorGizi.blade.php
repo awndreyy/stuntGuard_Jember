@@ -256,7 +256,7 @@
 
                 <!-- Submit Button -->
                 <div class="pt-2">
-                    <button type="submit" class="w-full py-2.5 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-xl transition-all shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer">
+                    <button type="submit" class="w-full py-2.5 bg-brand hover:bg-brand/80 text-white text-xs font-semibold rounded-xl transition-all shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer">
                         <i data-lucide="scale" class="w-4 h-4"></i>
                         <span>Hitung Status Gizi</span>
                     </button>

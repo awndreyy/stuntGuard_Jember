@@ -30,7 +30,7 @@ class MpasiController extends Controller
 
         $recipes = $query->orderByDesc('created_at')
             ->orderByDesc('id_resep')
-            ->paginate(12)
+            ->paginate(10)
             ->withQueryString()
             ->through(fn (Mpasi $mpasi): array => $this->recipeData($mpasi));
 

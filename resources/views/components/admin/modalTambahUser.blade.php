@@ -134,7 +134,7 @@
                 <button type="button" onclick="closeUserModal()" class="px-3.5 py-2 text-xs font-semibold text-stone-600 hover:text-stone-800 hover:bg-stone-100 rounded-lg transition-colors cursor-pointer">
                     Batal
                 </button>
-                <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-lg transition-colors shadow-xs cursor-pointer">
+                <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand/80 text-white text-xs font-semibold rounded-lg transition-colors shadow-xs cursor-pointer">
                     <i data-lucide="check" class="w-4 h-4"></i>
                     <span id="submitBtnText">{{ old('_method') === 'PUT' ? 'Update User' : 'Simpan User' }}</span>
                 </button>

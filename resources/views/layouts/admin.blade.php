@@ -5,9 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ?? 'Admin' }} - StuntGuard Jember</title>
-
-    <!-- CSS & JavaScript melalui Laravel Vite -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <!-- Anti-flicker script untuk state sidebar -->
+    <script>
+        (function() {
+            try {
+                if (localStorage.getItem('sidebar_collapsed') === 'true' && window.innerWidth >= 768) {
+                    document.documentElement.classList.add('sidebar-is-collapsed');
+                }
+            } catch (e) {}
+        })();
+    </script>
 
 
     <style>
@@ -66,13 +75,13 @@
 
     {{-- Toast sukses global, digunakan seluruh halaman admin. --}}
     <div id="adminToast" role="status" aria-live="polite" aria-atomic="true"
-    class="pointer-events-none fixed left-1/2 top-5 z-[100] flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 -translate-y-3 items-center gap-3 rounded-2xl border border-green-200 bg-white px-4 py-3 text-stone-800 opacity-0 shadow-xl transition-all duration-300">
+    class="pointer-events-none fixed left-1/2 top-5 z-100 flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 -translate-y-3 items-center gap-3 rounded-2xl border border-green-200 bg-white px-4 py-3 text-stone-800 opacity-0 shadow-xl transition-all duration-300">
         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-green-100 text-green-700">
             <i data-lucide="check-circle-2" class="h-5 w-5"></i>
         </span>
         <div class="min-w-0">
             <p id="adminToastTitle" class="text-sm font-bold">Berhasil</p>
-            <p id="adminToastMessage" class="break-words text-xs text-stone-600"></p>
+            <p id="adminToastMessage" class="wrap-break-word text-xs text-stone-600"></p>
         </div>
         <button type="button" id="adminToastClose" class="pointer-events-auto ml-auto rounded-lg p-1 text-stone-400 transition hover:bg-stone-100 hover:text-stone-700" aria-label="Tutup notifikasi">
             <i data-lucide="x" class="h-4 w-4"></i>

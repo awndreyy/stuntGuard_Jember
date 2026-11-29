@@ -185,7 +185,7 @@
                 </button>
                 <button 
                     type="submit" 
-                    class="inline-flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-lg transition-colors shadow-xs cursor-pointer"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#D6285A] hover:bg-[#b81f4a] text-white text-xs font-semibold rounded-lg transition-colors shadow-xs cursor-pointer"
                 >
                     <i data-lucide="check" class="w-4 h-4"></i>
                     <span id="submitInformasiBtnText">{{ old('_method') === 'PUT' ? 'Perbarui Informasi' : 'Simpan Informasi' }}</span>

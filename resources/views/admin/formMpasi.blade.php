@@ -35,7 +35,7 @@
 
             <div class="pt-4 border-t border-stone-100 flex flex-wrap items-center justify-end gap-2">
                 <a href="{{ route('kelolaMpasi') }}" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold rounded-xl transition-colors">Batal</a>
-                <button type="submit" class="px-5 py-2 bg-brand hover:bg-brand-hover text-white font-semibold rounded-xl shadow-xs transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                <button type="submit" class="px-5 py-2 bg-[#D6285A] hover:bg-[#b81f4a] text-white font-semibold rounded-xl shadow-xs transition-colors inline-flex items-center gap-1.5 cursor-pointer">
                     <i data-lucide="check" class="w-4 h-4"></i>
                     {{ $isEdit ? 'Simpan Perubahan' : 'Simpan Resep' }}
                 </button>

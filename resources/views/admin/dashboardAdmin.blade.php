@@ -87,7 +87,7 @@
                                    class="px-2.5 py-1 rounded-md {{ $kategori === $nilai ? 'bg-white text-pink-900 shadow-2xs font-semibold' : 'text-stone-600 hover:text-stone-900' }}">{{ $label }}</a>
                             @endforeach
                         </div>
-                        <a href="{{ route('mpasi.create') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-lg transition-colors">
+                        <a href="{{ route('mpasi.create') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand hover:bg-brand/80 text-white text-xs font-semibold rounded-lg transition-colors">
                             <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Tambah</span>
                         </a>
                     </div>

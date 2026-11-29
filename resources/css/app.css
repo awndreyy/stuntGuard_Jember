@@ -6,8 +6,8 @@
 
 /* StunGuard brand = palet halaman guest (pink-600/pink-700). */
 @theme {
-    --color-brand: #db2777;
-    --color-brand-hover: #be185d;
+    --color-brand: #D6285A;
+    --color-brand-hover: #b81f4a;
     --color-brand-canvas: #fffbfc;
     --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';

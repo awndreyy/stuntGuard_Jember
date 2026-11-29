@@ -4,15 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Models\Mpasi;
 use App\Services\PublicImageService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 
 class MpasiController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): \Illuminate\View\View
+    public function index(Request $request): View
     {
         $filters = $request->validate([
             'kategori_usia' => ['nullable', Rule::in(['all', '6-8', '9-11', '12-23'])],
@@ -43,7 +45,7 @@ class MpasiController extends Controller
     /**
      * Show the page for creating an MPASI recipe.
      */
-    public function create(): \Illuminate\View\View
+    public function create(): View
     {
         return view('admin.formMpasi');
     }
@@ -51,7 +53,7 @@ class MpasiController extends Controller
     /**
      * Show the page for editing an existing MPASI recipe.
      */
-    public function edit(string $id): \Illuminate\View\View
+    public function edit(string $id): View
     {
         $mpasi = Mpasi::findOrFail($id);
 
@@ -61,7 +63,7 @@ class MpasiController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request, PublicImageService $images): \Illuminate\Http\RedirectResponse
+    public function store(Request $request, PublicImageService $images): RedirectResponse
     {
         abort_unless($request->user()?->role === 'Admin', 403);
 
@@ -77,9 +79,9 @@ class MpasiController extends Controller
             'zat_besi' => ['nullable', 'numeric', 'decimal:0,2', 'min:0', 'max:10'],
             'seng' => ['nullable', 'numeric', 'decimal:0,2', 'min:0', 'max:8'],
             'bahan' => ['required', 'array', 'min:1'],
-            'bahan.*' => ['required', 'string', 'regex:/^[a-zA-Z0-9\s\/]+$/'], //regex hanya boleh huruf, angka, simbol /
+            'bahan.*' => ['required', 'string', 'regex:/^[a-zA-Z0-9\s\/.,]+$/'], // hanya boleh huruf, angka, spasi, simbol /, titik, dan koma
             'cara_pembuatan' => ['required', 'array', 'min:1'],
-            'cara_pembuatan.*' => ['required', 'string', 'regex:/^[a-zA-Z0-9\s]+$/'], //regex hanya boleh huruf dan angka
+            'cara_pembuatan.*' => ['required', 'string', 'regex:/^[a-zA-Z0-9\s.,]+$/'], // hanya boleh huruf, angka, spasi, titik, dan koma
             'gambar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,gif', 'max:3072'],
         ], [
             'nama_resep.required' => 'Nama resep wajib diisi.',
@@ -109,10 +111,10 @@ class MpasiController extends Controller
             'seng.decimal' => 'Nilai seng maksimal 2 angka desimal.',
             'bahan.required' => 'Minimal 1 bahan wajib diisi.',
             'bahan.*.required' => 'Setiap bahan wajib diisi.',
-            'bahan.*.regex' => 'Bahan hanya boleh berisi huruf, angka, spasi, dan simbol garis miring (/).',
+            'bahan.*.regex' => 'Bahan hanya boleh huruf, angka, spasi, simbol /, titik, dan koma.',
             'cara_pembuatan.required' => 'Minimal 1 langkah pembuatan wajib diisi.',
             'cara_pembuatan.*.required' => 'Setiap langkah pembuatan wajib diisi.',
-            'cara_pembuatan.*.regex' => 'Langkah pembuatan hanya boleh berisi huruf dan angka (tidak boleh simbol).',
+            'cara_pembuatan.*.regex' => 'Langkah pembuatan hanya boleh huruf, angka, spasi, titik, dan koma.',
             'gambar.image' => 'File harus berupa gambar.',
             'gambar.mimes' => 'Format gambar harus jpeg, png, jpg, webp, atau gif.',
             'gambar.max' => 'Ukuran gambar maksimal 3MB.',
@@ -130,7 +132,7 @@ class MpasiController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id, PublicImageService $images): \Illuminate\Http\RedirectResponse
+    public function update(Request $request, string $id, PublicImageService $images): RedirectResponse
     {
         $mpasi = Mpasi::findOrFail($id);
 
@@ -148,9 +150,9 @@ class MpasiController extends Controller
             'zat_besi' => ['nullable', 'numeric', 'decimal:0,2', 'min:0', 'max:10'],
             'seng' => ['nullable', 'numeric', 'decimal:0,2', 'min:0', 'max:8'],
             'bahan' => ['required', 'array', 'min:1'],
-            'bahan.*' => ['required', 'string', 'regex:/^[a-zA-Z0-9\s\/]+$/'], //regex hanya boleh huruf, angka, simbol /
+            'bahan.*' => ['required', 'string', 'regex:/^[a-zA-Z0-9\s\/.,]+$/'], // hanya boleh huruf, angka, spasi, simbol /, titik, dan koma
             'cara_pembuatan' => ['required', 'array', 'min:1'],
-            'cara_pembuatan.*' => ['required', 'string', 'regex:/^[a-zA-Z0-9\s]+$/'], //regex hanya boleh huruf dan angka
+            'cara_pembuatan.*' => ['required', 'string', 'regex:/^[a-zA-Z0-9\s.,]+$/'], // hanya boleh huruf, angka, spasi, titik, dan koma
             'gambar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,gif', 'max:3072'],
         ], [
             'nama_resep.required' => 'Nama resep wajib diisi.',
@@ -180,10 +182,10 @@ class MpasiController extends Controller
             'seng.decimal' => 'Nilai seng maksimal 2 angka desimal.',
             'bahan.required' => 'Minimal 1 bahan wajib diisi.',
             'bahan.*.required' => 'Setiap bahan wajib diisi.',
-            'bahan.*.regex' => 'Bahan hanya boleh berisi huruf, angka, spasi, dan simbol garis miring (/).',
+            'bahan.*.regex' => 'Bahan hanya boleh huruf, angka, spasi, simbol /, titik, dan koma.',
             'cara_pembuatan.required' => 'Minimal 1 langkah pembuatan wajib diisi.',
             'cara_pembuatan.*.required' => 'Setiap langkah pembuatan wajib diisi.',
-            'cara_pembuatan.*.regex' => 'Langkah pembuatan hanya boleh berisi huruf dan angka (tidak boleh simbol).',
+            'cara_pembuatan.*.regex' => 'Langkah pembuatan hanya boleh huruf, angka, spasi, titik, dan koma.',
             'gambar.image' => 'File harus berupa gambar.',
             'gambar.mimes' => 'Format gambar harus jpeg, png, jpg, webp, atau gif.',
             'gambar.max' => 'Ukuran gambar maksimal 3MB.',
@@ -201,7 +203,7 @@ class MpasiController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id, PublicImageService $images): \Illuminate\Http\RedirectResponse
+    public function destroy(string $id, PublicImageService $images): RedirectResponse
     {
         $mpasi = Mpasi::findOrFail($id);
 

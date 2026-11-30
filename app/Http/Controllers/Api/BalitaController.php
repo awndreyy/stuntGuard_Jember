@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
 use App\Models\Balita;
+use App\Models\User;
+use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -65,10 +66,13 @@ class BalitaController extends Controller
     {
         return [
             'nama_balita' => ['required', 'string', 'min:3', 'max:60'],
-            'nik' => [
-                'nullable', 'digits:16',
-                Rule::unique(Balita::class, 'nik')->ignore($balita?->getKey(), 'id_balita'),
-            ],
+            'nik' => ['nullable', 'digits:16', Rule::unique(Balita::class, 'nik')->ignore($balita?->getKey(), 'id_balita'),
+                        function ($attribute, $value, $fail) {
+                            if ($value !== null && User::where('nik', $value)->exists()) {
+                                $fail('NIK ini sudah digunakan sebagai NIK Orang Tua.');
+                            }
+                        },
+                    ],
             'tanggal_lahir' => ['required', 'date', 'before_or_equal:today'],
             'jenis_kelamin' => ['required', Rule::in(['Laki-laki', 'Perempuan'])],
         ];

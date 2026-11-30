@@ -22,7 +22,7 @@ Route::middleware('auth:sanctum')->group(function () {
         return response()->json($request->user());
     });
 
-    // Resep MPASI (harus login)
+    // Resep MPASI
     Route::get('/mpasi', [MpasiController::class, 'index'])->name('api.mpasi.index');
     Route::get('/mpasi/{mpasi}', [MpasiController::class, 'show'])->name('api.mpasi.show');
 

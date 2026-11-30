@@ -77,7 +77,13 @@ class UserController extends Controller
 
         $data = $request->validate([
             'name' => ['required', 'string', 'min:3', 'max:60'],
-            'nik' => ['required', 'digits:16', Rule::unique(User::class, 'nik')],
+            'nik' => ['required', 'digits:16', Rule::unique(User::class, 'nik'),
+                        function ($attribute, $value, $fail) {
+                            if (Balita::where('nik', $value)->exists()) {
+                                $fail('NIK ini sudah digunakan sebagai NIK Balita.');
+                            }
+                        },
+                    ],
             'email' => ['required', 'email', 'max:100', Rule::unique(User::class, 'email')],
             'role' => ['required', Rule::in(['Admin', 'Orang Tua'])],
             'password' => ['required', 'string', 'min:6'],
@@ -126,7 +132,13 @@ class UserController extends Controller
 
         $data = $request->validate([
             'name' => ['required', 'string', 'min:3', 'max:60'],
-            'nik' => ['required', 'digits:16', Rule::unique(User::class, 'nik')->ignore($user->getKey(), 'id')],
+            'nik' => ['required', 'digits:16', Rule::unique(User::class, 'nik')->ignore($user->getKey(), 'id'),
+                        function ($attribute, $value, $fail) {
+                            if (Balita::where('nik', $value)->exists()) {
+                                $fail('NIK ini sudah digunakan sebagai NIK Balita.');
+                            }
+                        },
+                    ],
             'email' => ['required', 'email', 'max:100', Rule::unique(User::class, 'email')->ignore($user->getKey(), 'id')],
             'role' => ['required', Rule::in(['Admin', 'Orang Tua'])],
             'password' => ['nullable', 'string', 'min:6'],

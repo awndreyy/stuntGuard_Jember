@@ -3,8 +3,9 @@ namespace App\Http\Controllers\Api;
 
 use Illuminate\Validation\Rule;
 
-use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Models\Balita;
+use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -17,7 +18,13 @@ class AuthController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'name' => ['required', 'string', 'max:60'],
-            'nik' => ['required', 'digits:16', Rule::unique(User::class, 'nik')],
+            'nik' => ['required', 'digits:16', Rule::unique(User::class, 'nik'),
+                        function ($attribute, $value, $fail) {
+                            if (Balita::where('nik', $value)->exists()) {
+                                $fail('NIK ini sudah digunakan sebagai NIK Balita.');
+                            }
+                        },
+                    ],
             'email' => ['required', 'email', 'max:100', Rule::unique(User::class, 'email')],
             'password' => ['required', 'string', 'min:6'],
         ]);

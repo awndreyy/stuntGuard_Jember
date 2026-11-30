@@ -52,7 +52,13 @@ class BalitaController extends Controller
         $data = $request->validate([
             'user_id' => ['required', Rule::exists(User::class, 'id')->where('role', 'Orang Tua')],
             'nama_balita' => ['required', 'string', 'min:3', 'max:60'],
-            'nik' => ['nullable', 'digits:16', Rule::unique(Balita::class, 'nik')],
+            'nik' => ['nullable', 'digits:16', Rule::unique(Balita::class, 'nik'),
+                        function ($attribute, $value, $fail) {
+                            if ($value !== null && User::where('nik', $value)->exists()) {
+                                $fail('NIK ini sudah digunakan sebagai NIK Orang Tua.');
+                            }
+                        },
+                    ],
             'tanggal_lahir' => ['required', 'date', 'before_or_equal:today'],
             'jenis_kelamin' => ['required', Rule::in(['Laki-laki', 'Perempuan'])],
         ], [
@@ -100,7 +106,13 @@ class BalitaController extends Controller
         $data = $request->validate([
             'user_id' => ['required', Rule::exists(User::class, 'id')->where('role', 'Orang Tua')],
             'nama_balita' => ['required', 'string', 'min:3', 'max:60'],
-            'nik' => ['nullable', 'digits:16', Rule::unique(Balita::class, 'nik')->ignore($balita->getKey(), 'id_balita')],
+            'nik' => ['nullable', 'digits:16', Rule::unique(Balita::class, 'nik')->ignore($balita->getKey(), 'id_balita'),
+                        function ($attribute, $value, $fail) {
+                            if ($value !== null && User::where('nik', $value)->exists()) {
+                                $fail('NIK ini sudah digunakan sebagai NIK Orang Tua.');
+                            }
+                        },
+                    ],
             'tanggal_lahir' => ['required', 'date', 'before_or_equal:today'],
             'jenis_kelamin' => ['required', Rule::in(['Laki-laki', 'Perempuan'])],
         ], [

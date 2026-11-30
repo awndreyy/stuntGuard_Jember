@@ -15,11 +15,15 @@
 
 /* Material Symbols lokal, tetap menggunakan class lama di halaman guest. */
 .material-symbols-outlined {
-    font-family: 'Material Symbols Outlined Variable';
+    font-family: 'Material Symbols Outlined';
     font-style: normal;
-    font-weight: normal;
+    font-weight: 500;
     line-height: 1;
+    width: 1em;
+    height: 1em;
+    overflow: hidden;
     display: inline-block;
+    vertical-align: middle;
     white-space: nowrap;
     direction: ltr;
     letter-spacing: normal;

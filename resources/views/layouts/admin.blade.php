@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" href="{{ asset('images/logo_lingkaran.png') }}?v=2">
     <link rel="apple-touch-icon" href="{{ asset('images/logo_lingkaran.png') }}?v=2">
     <title>{{ $title ?? 'Admin' }} - StuntGuard Jember</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/admin.js'])
 
     <!-- Anti-flicker script untuk state sidebar -->
     <script>

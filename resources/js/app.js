@@ -1,6 +1,6 @@
 // Font dan ikon disajikan lokal lewat Vite.
 import '@fontsource-variable/plus-jakarta-sans';
-import '@fontsource-variable/material-symbols-outlined/full.css';
+// import '@fontsource-variable/material-symbols-outlined/full.css';
 
 import { createIcons, icons } from 'lucide';
 

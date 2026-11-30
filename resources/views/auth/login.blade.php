@@ -6,7 +6,10 @@
     <title>{{ $title ?? 'Masuk Admin - StuntGuard Jember' }}</title>
     <link rel="icon" type="image/png" href="{{ asset('images/logo_lingkaran.png') }}?v=2">
     <link rel="apple-touch-icon" href="{{ asset('images/logo_lingkaran.png') }}?v=2">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,1,0&icon_names=arrow_back,check_circle,error,lock,mail,visibility,visibility_off&display=block">
+    @vite(['resources/css/app.css', 'resources/js/guest.js'])
 
     <style>
         .sg-login-card {

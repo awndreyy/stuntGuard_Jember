@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo_lingkaran.png') }}?v=2">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo_lingkaran.png') }}?v=2">
     <title>{{ $title ?? 'Admin' }} - StuntGuard Jember</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -67,7 +69,7 @@
             <!-- Footer -->
             <footer class="mt-auto pt-4 pb-2 text-center shrink-0">
                 <span class="text-[11px] text-stone-400">
-                    © 2026 StuntGuard Jember • Dibuat oleh Kelompok 2
+                    © {{ date('Y') }} StuntGuard Jember · Dibuat Oleh Kelompok D2 TIF 25
                 </span>
             </footer>
         </main>

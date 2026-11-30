@@ -11,7 +11,7 @@
         </div>
         <p class="text-xs leading-relaxed text-pink-100 md:text-right">
             © {{ date('Y') }} StuntGuard Jember<br>
-            Referensi pertumbuhan balita standar WHO
+            Dibuat Oleh Kelompok D2 TIF 25
         </p>
     </div>
 </footer>

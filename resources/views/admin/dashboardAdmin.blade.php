@@ -1,6 +1,8 @@
 @extends('layouts.admin')
 
-@php($title = 'Dashboard Admin')
+@php
+    $title = 'Dashboard Admin';
+@endphp
 
 @section('content')
         <!-- Top Row: Welcome & Status Bar -->
@@ -87,7 +89,7 @@
                                    class="px-2.5 py-1 rounded-md {{ $kategori === $nilai ? 'bg-white text-pink-900 shadow-2xs font-semibold' : 'text-stone-600 hover:text-stone-900' }}">{{ $label }}</a>
                             @endforeach
                         </div>
-                        <a href="{{ route('mpasi.create') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand hover:bg-brand/80 text-white text-xs font-semibold rounded-lg transition-colors">
+                        <a href="{{ route('mpasi.create') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-lg transition-colors">
                             <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Tambah</span>
                         </a>
                     </div>
@@ -107,6 +109,20 @@
                         <tbody class="divide-y divide-stone-100 text-xs">
 
                         @forelse($resepList as $resep)
+                        @php
+                            $badgeClass = match($resep->kategori_usia) {
+                                '6-8' => 'bg-blue-50 text-blue-700 border-blue-200',
+                                '9-11' => 'bg-amber-50 text-amber-700 border-amber-200',
+                                '12-23' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                                default => 'bg-stone-50 text-stone-700 border-stone-200'
+                            };
+                            $kategoriLabel = match($resep->kategori_usia) {
+                                '6-8' => '6 - 8 Bulan',
+                                '9-11' => '9 - 11 Bulan',
+                                '12-23' => '12 - 23 Bulan',
+                                default => $resep->kategori_usia . ' Bulan'
+                            };
+                        @endphp
                         <tr class="hover:bg-pink-50/40 transition-colors group">
                             <td class="py-2.5 px-4 font-medium text-stone-900 whitespace-nowrap">
                                 <div class="flex items-center gap-2">
@@ -120,8 +136,8 @@
                                 </div>
                             </td>
                             <td class="py-2.5 px-3 whitespace-nowrap">
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200/60">
-                                    {{ $resep->kategori_usia }} bulan
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border {{ $badgeClass }}">
+                                    {{ $kategoriLabel }}
                                 </span>
                             </td>
                             <td class="py-2.5 px-3 text-[11px] text-stone-600 whitespace-nowrap">
@@ -150,8 +166,7 @@
                             <td colspan="4" class="py-4 text-center text-stone-400 text-xs">Belum ada data resep MPASI.</td>
                         </tr>
                         @endforelse
-
-                    </tbody>
+                        </tbody>
                     </table>
                 </div>
 

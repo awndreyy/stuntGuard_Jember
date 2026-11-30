@@ -16,7 +16,7 @@
             </p>
         </div>
         {{-- Tombol Tambah (teks berubah sesuai tab aktif) --}}
-        <button id="btn-tambah" onclick="tambahData()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#D6285A] hover:bg-[#b81f4a] text-white text-xs font-semibold rounded-xl transition-all shadow-sm hover:shadow cursor-pointer w-full sm:w-auto">
+        <button id="btn-tambah" onclick="tambahData()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-xl transition-all shadow-sm hover:shadow cursor-pointer w-full sm:w-auto">
             <i id="btn-tambah-icon" data-lucide="plus" class="w-4 h-4"></i>
             <span id="btn-tambah-label">Tambah User Baru</span>
         </button>

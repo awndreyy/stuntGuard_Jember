@@ -1,194 +1,199 @@
 <!DOCTYPE html>
 <html lang="id" class="h-full">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>{{ $title ?? 'Login - StuntGuard Jember' }}</title>
-  <!-- Tailwind -->
-  @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>{{ $title ?? 'Masuk Admin - StuntGuard Jember' }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo_lingkaran.png') }}?v=2">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo_lingkaran.png') }}?v=2">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-  <style>
-    body {
-      font-family: var(--font-sans);
-      -webkit-font-smoothing: antialiased;
-    }
-    .btn-primary {
-      background-color: var(--sg-primary, #ac3156);
-      transition: all 0.2s ease;
-    }
-    .btn-primary:hover {
-      background-color: var(--sg-hover, #852641);
-    }
-    .input-field:focus {
-      border-color: var(--sg-primary, #ac3156);
-      box-shadow: 0 0 0 3px rgb(172 49 86 / 0.15);
-    }
-  </style>
+    <style>
+        .sg-login-card {
+            animation: sgLoginFadeUp 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .sg-guest > main.sg-login-card {
+            padding-top: 0;
+        }
+        @keyframes sgLoginFadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        /* Cegah outline ganda dari aturan global .sg-guest pada input */
+        .sg-guest .sg-login-input:focus-visible {
+            outline: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .sg-login-card { animation: none !important; }
+        }
+    </style>
 </head>
-<body class="sg-guest min-h-screen bg-[#fffdfa] relative flex items-center justify-center p-3 sm:p-6 py-6 sm:py-10 overflow-x-hidden overflow-y-auto selection:bg-pink-200 selection:text-pink-900">
+<body class="sg-guest min-h-screen bg-[#fcf5f1] text-stone-900 flex flex-col items-center justify-center p-4 sm:p-6 antialiased selection:bg-pink-200 selection:text-pink-900">
 
-  <!-- Aksen Dekoratif Halus Latar Belakang -->
-  <div class="pointer-events-none absolute -top-32 -left-32 w-96 h-96 rounded-full bg-pink-100/60 blur-3xl" aria-hidden="true"></div>
-  <div class="pointer-events-none absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-pink-50/80 blur-3xl" aria-hidden="true"></div>
+    <main class="sg-login-card w-full max-w-215 rounded-3xl border border-[#eadedb] bg-white shadow-[0_12px_32px_rgba(53,47,50,0.06)] overflow-hidden">
+        <div class="grid grid-cols-1 md:grid-cols-12">
 
-  <!-- KARTU FORM LOGIN -->
-  <div class="w-full max-w-105 sm:max-w-md bg-white rounded-3xl border border-stone-200 shadow-[0_12px_32px_rgba(53,47,50,0.06)] overflow-hidden relative z-10 my-auto">
+            {{-- PANEL KIRI: Identitas Brand --}}
+            <aside class="md:col-span-5 bg-[#fcf5f1] border-b md:border-b-0 md:border-r border-[#eadedb] p-6 sm:p-8 flex flex-col justify-between gap-6">
+                <div>
+                    <a href="{{ url('/') }}"
+                       class="inline-flex items-center gap-1.5 rounded-full border border-[#eadedb] bg-white px-3.5 py-1.5 text-xs font-bold text-stone-700 hover:border-pink-300 hover:text-pink-700 transition-colors">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+                        <span>Kembali ke Beranda</span>
+                    </a>
+                </div>
 
-    <!-- Header -->
-    <div class="px-4 sm:px-8 pt-10 sm:pt-8 pb-6 sm:pb-7 text-center border-b border-stone-200 bg-pink-50/70 relative">
+                <div class="text-center md:text-left py-2 md:py-4">
+                    <div class="mx-auto md:mx-0 w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-white border border-[#eadedb] p-2.5 flex items-center justify-center mb-4">
+                        <img src="{{ asset('images/logo_lingkaran.png') }}"
+                             alt="Logo StuntGuard Jember"
+                             class="w-full h-full object-contain">
+                    </div>
 
-      <!-- Tombol Kembali -->
-      <a href="{{ url('/') }}" class="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-20 inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-pink-700 active:scale-95 bg-white/90 hover:bg-white backdrop-blur-xs px-2.5 py-1.5 rounded-xl border border-stone-200 shadow-xs transition-colors" title="Kembali ke halaman sebelumnya">
-        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-        <span>Kembali</span>
-      </a>
+                    <p class="text-[11px] font-bold uppercase tracking-[1.5px] text-pink-700">Kabupaten Jember</p>
+                    <h1 class="mt-1 font-serif text-2xl sm:text-[28px] font-medium leading-tight tracking-tight text-stone-900">
+                        StuntGuard
+                    </h1>
+                    <p class="mt-2.5 text-xs sm:text-sm leading-relaxed text-stone-600">
+                        Portal pengelolaan data pemantauan gizi balita, resep MPASI, dan artikel edukasi kesehatan keluarga.
+                    </p>
+                </div>
 
-      <!-- Logo Brand -->
-      <div class="mx-auto w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center mb-3 sm:mb-3.5 relative z-10 overflow-hidden border border-stone-200 shadow-xs p-2">
-        <img src="{{ asset('images/logo-StuntGuard.png') }}" alt="StuntGuard Jember" class="w-full h-full object-contain">
-      </div>
+                <div class="hidden md:block border-t border-[#eadedb] pt-4 text-xs leading-relaxed text-stone-600">
+                    Khusus pengelola & admin. Orang tua dapat memakai kalkulator Z-score dan membaca edukasi langsung dari beranda tanpa login.
+                </div>
+            </aside>
 
-      <!-- App Title -->
-      <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-stone-900 flex items-center justify-center gap-2 mb-1 relative z-10">
-        StuntGuard
-      </h1>
-      <p class="text-[11px] font-bold text-pink-700 uppercase tracking-wider relative z-10">Kabupaten Jember</p>
-      <p class="text-xs sm:text-sm text-stone-600 mt-1 relative z-10">Monitoring Gizi &amp; MPASI Balita</p>
-    </div>
+            {{-- PANEL KANAN: Form Login --}}
+            <section class="md:col-span-7 bg-white p-6 sm:p-9 lg:p-10 flex flex-col justify-center">
+                <div class="mb-6">
+                    <span class="text-[11px] font-bold uppercase tracking-[1.5px] text-pink-700">Akses Pengelola</span>
+                    <h2 class="mt-1.5 font-serif text-2xl sm:text-[30px] font-medium leading-tight tracking-tight text-stone-900">
+                        Masuk Admin
+                    </h2>
+                    <p class="mt-1.5 text-xs sm:text-sm text-stone-600">
+                        Masukkan email dan password akun admin yang terdaftar.
+                    </p>
+                </div>
 
-    <!-- Form Container -->
-    <div class="p-5 sm:p-8">
-      <h2 class="text-base sm:text-lg font-bold text-stone-900 mb-5 sm:mb-6 text-center">Login ke StuntGuard</h2>
+                {{-- Notifikasi Session --}}
+                @if (session('status'))
+                    <div role="status" class="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-xs font-medium text-emerald-800 flex items-start gap-2">
+                        <span class="material-symbols-outlined text-[18px] text-emerald-700 shrink-0" aria-hidden="true">check_circle</span>
+                        <span>{{ session('status') }}</span>
+                    </div>
+                @endif
 
-      <!-- Notifikasi Alert Status/Pesan Sukses -->
-      @if (session('status'))
-        <div class="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs rounded-xl flex items-center gap-2">
-          <i data-lucide="check-circle" class="w-4 h-4 text-emerald-700 shrink-0"></i>
-          <span>{{ session('status') }}</span>
+                @if (session('success'))
+                    <div role="status" class="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-xs font-medium text-emerald-800 flex items-start gap-2">
+                        <span class="material-symbols-outlined text-[18px] text-emerald-700 shrink-0" aria-hidden="true">check_circle</span>
+                        <span>{{ session('success') }}</span>
+                    </div>
+                @endif
+
+                @if (session('error'))
+                    <div role="alert" class="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-xs font-medium text-rose-800 flex items-start gap-2">
+                        <span class="material-symbols-outlined text-[18px] text-rose-600 shrink-0" aria-hidden="true">error</span>
+                        <span>{{ session('error') }}</span>
+                    </div>
+                @endif
+
+                <form action="{{ route('login.perform') }}" method="POST" class="space-y-4 sm:space-y-5">
+                    @csrf
+
+                    {{-- Email --}}
+                    <div>
+                        <label for="email" class="mb-1.5 block text-xs sm:text-sm font-bold text-stone-700">Email</label>
+                        <div class="relative group">
+                            <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+                                <span class="material-symbols-outlined text-[19px] {{ $errors->has('email') ? 'text-rose-500' : 'text-stone-400 group-focus-within:text-pink-700' }} transition-colors" aria-hidden="true">mail</span>
+                            </span>
+                            <input
+                                type="text"
+                                id="email"
+                                name="email"
+                                value="{{ old('email') }}"
+                                autocomplete="email"
+                                required
+                                autofocus
+                                placeholder="admin@stuntguard.id"
+                                class="sg-login-input h-12 w-full rounded-xl border pl-10 pr-4 text-sm font-medium text-stone-900 placeholder:text-stone-400 transition-all {{ $errors->has('email') ? 'border-rose-300 bg-rose-50/40 focus:border-rose-500 focus:ring-2 focus:ring-rose-200' : 'border-stone-300 bg-white focus:border-pink-600 focus:ring-2 focus:ring-pink-100' }}"
+                            >
+                        </div>
+                        @error('email')
+                            <p role="alert" class="mt-1.5 flex items-center gap-1 text-xs font-medium text-rose-700">
+                                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">error</span>
+                                <span>{{ $message }}</span>
+                            </p>
+                        @enderror
+                    </div>
+
+                    {{-- Password --}}
+                    <div>
+                        <label for="password" class="mb-1.5 block text-xs sm:text-sm font-bold text-stone-700">Password</label>
+                        <div class="relative group">
+                            <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+                                <span class="material-symbols-outlined text-[19px] {{ $errors->has('password') ? 'text-rose-500' : 'text-stone-400 group-focus-within:text-pink-700' }} transition-colors" aria-hidden="true">lock</span>
+                            </span>
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                autocomplete="current-password"
+                                required
+                                placeholder="Masukkan password"
+                                class="sg-login-input h-12 w-full rounded-xl border pl-10 pr-11 text-sm font-medium text-stone-900 placeholder:text-stone-400 transition-all {{ $errors->has('password') ? 'border-rose-300 bg-rose-50/40 focus:border-rose-500 focus:ring-2 focus:ring-rose-200' : 'border-stone-300 bg-white focus:border-pink-600 focus:ring-2 focus:ring-pink-100' }}"
+                            >
+                            <button
+                                type="button"
+                                id="togglePasswordBtn"
+                                onclick="togglePassword()"
+                                aria-label="Tampilkan password"
+                                aria-pressed="false"
+                                class="absolute inset-y-0 right-0 flex items-center px-3.5 text-stone-400 hover:text-pink-700 transition-colors cursor-pointer rounded-r-xl"
+                            >
+                                <span id="eye-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                            </button>
+                        </div>
+                        @error('password')
+                            <p role="alert" class="mt-1.5 flex items-center gap-1 text-xs font-medium text-rose-700">
+                                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">error</span>
+                                <span>{{ $message }}</span>
+                            </p>
+                        @enderror
+                    </div>
+
+                    {{-- Tombol Submit --}}
+                    <div class="pt-2">
+                        <button
+                            type="submit"
+                            class="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-pink-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-pink-700 cursor-pointer"
+                        >
+                            Masuk ke Dashboard
+                        </button>
+                    </div>
+                </form>
+
+                <p class="mt-6 pt-4 border-t border-stone-100 text-center md:text-left text-[11px] sm:text-xs text-stone-500">
+                    © {{ date('Y') }} StuntGuard Jember · Dibuat Oleh Kelompok D2 TIF 25
+                </p>
+            </section>
         </div>
-      @endif
+    </main>
 
-      @if (session('success'))
-        <div class="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs rounded-xl flex items-center gap-2">
-          <i data-lucide="check-circle" class="w-4 h-4 text-emerald-700 shrink-0"></i>
-          <span>{{ session('success') }}</span>
-        </div>
-      @endif
+    <script>
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const icon = document.getElementById('eye-icon');
+            const btn = document.getElementById('togglePasswordBtn');
+            if (!input || !icon || !btn) return;
 
-      @if (session('error'))
-        <div class="mb-4 p-3 bg-red-50 border border-red-200 text-red-800 text-xs rounded-xl flex items-center gap-2">
-          <i data-lucide="alert-circle" class="w-4 h-4 text-red-600 shrink-0"></i>
-          <span>{{ session('error') }}</span>
-        </div>
-      @endif
-
-      <form action="{{ route('login.perform') }}" method="POST" class="space-y-4 sm:space-y-5">
-        @csrf
-
-        <!-- Email -->
-        <div>
-          <label for="email" class="block text-xs font-semibold text-stone-900 mb-1.5">Email</label>
-          <div class="relative group">
-            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-              <i data-lucide="mail" class="w-4 h-4 {{ $errors->has('email') ? 'text-red-500' : 'text-stone-400 group-focus-within:text-pink-700' }} transition-colors"></i>
-            </div>
-            <input
-              type="text"
-              id="email"
-              name="email"
-              value="{{ old('email') }}"
-              required
-              autofocus
-              placeholder="nama@gmail.com"
-              class="input-field w-full pl-10 pr-3.5 py-2.5 text-sm bg-stone-50 border {{ $errors->has('email') ? 'border-red-300 ring-1 ring-red-300 bg-red-50/30' : 'border-stone-200 focus:border-pink-600' }} rounded-xl text-stone-900 placeholder-stone-400 focus:outline-none focus:bg-white transition-all shadow-xs"
-            >
-          </div>
-          @error('email')
-            <p class="text-[11px] text-red-600 mt-1 flex items-center gap-1">
-              <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
-              <span>{{ $message }}</span>
-            </p>
-          @enderror
-        </div>
-
-        <!-- Password Input -->
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label for="password" class="block text-xs font-semibold text-stone-900">Password</label>
-          </div>
-          <div class="relative group">
-            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-              <i data-lucide="lock" class="w-4 h-4 {{ $errors->has('password') ? 'text-red-500' : 'text-stone-400 group-focus-within:text-pink-700' }} transition-colors"></i>
-            </div>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              required
-              placeholder="minimal 6 karakter"
-              class="input-field w-full pl-10 pr-10 py-2.5 text-sm bg-stone-50 border {{ $errors->has('password') ? 'border-red-300 ring-1 ring-red-300 bg-red-50/30' : 'border-stone-200 focus:border-pink-600' }} rounded-xl text-stone-900 placeholder-stone-400 focus:outline-none focus:bg-white transition-all shadow-xs"
-            >
-            <button
-              type="button"
-              onclick="togglePassword()"
-              class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-stone-400 hover:text-pink-700 focus:outline-none p-1.5 cursor-pointer transition-colors"
-              tabindex="-1"
-              aria-label="Toggle password visibility"
-            >
-              <i id="eye-icon" data-lucide="eye" class="w-4 h-4"></i>
-            </button>
-          </div>
-          @error('password')
-            <p class="text-[11px] text-red-600 mt-1 flex items-center gap-1">
-              <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
-              <span>{{ $message }}</span>
-            </p>
-          @enderror
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="pt-2">
-          <button
-            type="submit"
-            class="btn-primary w-full flex items-center justify-center gap-2 text-white font-bold py-2.5 sm:py-3 px-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-700 cursor-pointer text-sm sm:text-base shadow-sm hover:shadow transition-all"
-          >
-            <span>Masuk ke Dashboard</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </form>
-    </div>
-
-    <!-- Footer -->
-    <div class="px-4 sm:px-8 py-3.5 bg-pink-50/70 border-t border-stone-200 text-center">
-      <p class="text-[11px] sm:text-xs text-stone-600">
-        &copy; {{ date('Y') }} StuntGuard. Dibuat oleh kelompok 2.
-      </p>
-    </div>
-  </div>
-
-  <script>
-    // Inisialisasi setelah modul Vite tersedia.
-    document.addEventListener('DOMContentLoaded', () => {
-      window.lucide?.createIcons();
-    });
-
-    // Toggle Password Visibility
-    function togglePassword() {
-      const passwordInput = document.getElementById('password');
-      const eyeIcon = document.getElementById('eye-icon');
-
-      if (!passwordInput || !eyeIcon) return;
-
-      if (passwordInput.type === 'password') {
-        passwordInput.type = 'text';
-        eyeIcon.setAttribute('data-lucide', 'eye-off');
-      } else {
-        passwordInput.type = 'password';
-        eyeIcon.setAttribute('data-lucide', 'eye');
-      }
-      window.lucide?.createIcons();
-    }
-  </script>
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+            btn.setAttribute('aria-pressed', String(isHidden));
+            btn.setAttribute('aria-label', isHidden ? 'Sembunyikan password' : 'Tampilkan password');
+        }
+    </script>
 </body>
 </html>

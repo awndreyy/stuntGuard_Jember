@@ -28,7 +28,7 @@
                 Artikel kesehatan, panduan trimester, dan materi pencegahan stunting.
             </p>
         </div>
-        <button onclick="tambahInformasi()" type="button" class="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#D6285A] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#b81f4a] hover:shadow sm:w-auto">
+        <button onclick="tambahInformasi()" type="button" class="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-brand-hover hover:shadow sm:w-auto">
             <i data-lucide="plus-circle" class="h-4 w-4"></i>
             <span>Tambah Informasi Baru</span>
         </button>

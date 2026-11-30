@@ -66,9 +66,8 @@
                 </tbody>
             </table>
         </div>
-        @if ($riwayat->hasPages())
-            <div class="border-t border-stone-100 p-4">{{ $riwayat->links() }}</div>
-        @endif
     </section>
+
+    @include('admin.partials.pagination', ['paginator' => $riwayat, 'label' => 'pengukuran'])
 </div>
 @endsection

@@ -165,7 +165,7 @@
                             <label for="usia_bulan" class="block text-xs font-semibold text-stone-700">Usia (Bulan)</label>
                             <span id="usiaAutoBadge" class="text-[10px] text-emerald-600 font-medium hidden">Otomatis dari tanggal lahir</span>
                         </div>
-                        <input type="text" id="usia_bulan" readonly value="" placeholder="Pilih balita terlebih dahulu" class="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl bg-stone-100 text-stone-600 cursor-not-allowed">
+                        <input type="text" id="usia_bulan" disabled value="" placeholder="Pilih balita terlebih dahulu" class="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl bg-stone-100 text-stone-600 cursor-not-allowed">
                     </div>
                 </div>
 

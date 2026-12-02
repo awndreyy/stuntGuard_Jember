@@ -10,6 +10,7 @@ use App\Http\Controllers\LandingController;
 use App\Http\Controllers\MpasiController;
 use App\Http\Controllers\PengukuranController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\AdminLogController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman publik: hanya mengambil data yang boleh dilihat pengunjung.
@@ -45,6 +46,8 @@ Route::middleware(['auth', 'role:Admin'])->group(function () {
     Route::post('/kalkulatorGizi', [KalkulatorGiziController::class, 'calculate'])->name('kalkulator.calculate');
     Route::post('/simpan-pengukuran', [PengukuranController::class, 'store'])->name('pengukuran.store');
     Route::get('/balita/{balita}/riwayat', [PengukuranController::class, 'history'])->name('pengukuran.history');
+
+    Route::get('/admin/logs', [AdminLogController::class, 'index'])->name('admin.logs.index');
 });
 
 Route::middleware(['auth'])->group(function () {

@@ -20,7 +20,6 @@
         })();
     </script>
 
-
     <style>
         body {
             font-family: var(--font-sans);

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\AdminLogService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
@@ -40,6 +41,16 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
+            $user = Auth::user();
+
+            AdminLogService::record(
+                action: 'login',
+                targetType: 'Auth',
+                targetId: $user?->getKey(),
+                description: 'Admin login ke sistem',
+                actor: $user
+            );
+
             return redirect()
                 ->route('dashboardAdmin')
                 ->with('success', 'Selamat datang ' . Auth::user()->name);
@@ -55,6 +66,13 @@ class AuthController extends Controller
     // Logout
     public function logout(Request $request): \Illuminate\Http\RedirectResponse
     {
+        AdminLogService::record(
+            action: 'logout',
+            targetType: 'Auth',
+            targetId: Auth::id(),
+            description: 'Admin logout dari sistem'
+        );
+
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

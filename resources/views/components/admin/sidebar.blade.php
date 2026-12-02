@@ -164,10 +164,39 @@
                         </div>
                     </a>
                 </nav>
+
+                <!-- Group 4: Aktivitas -->
+                <div>
+                    <span class="px-2.5 text-xs font-bold tracking-wider text-[#7A636B] uppercase sidebar-label">Aktivitas</span>
+                    <div class="sidebar-group-divider hidden my-2 border-t border-[#F3DDE1]/60"></div>
+                    
+                    <nav class="mt-1.5 space-y-1">
+                        <!-- Log Admin -->
+                        <a href="{{ route('admin.logs.index') }}"
+                        class="sidebar-item group flex items-start gap-2.5 px-3 py-2 rounded-xl transition-all
+                        {{ request()->routeIs('admin.logs.*')
+                                ? 'bg-brand text-white shadow-sm'
+                                : 'text-[#2D1F24] hover:text-[#C82353] hover:bg-[#FAEAEF]' }}"
+                        title="Log Aktivitas">
+                            <i data-lucide="history"
+                            class="w-4 h-4 mt-0.5 shrink-0 transition-colors
+                            {{ request()->routeIs('admin.logs.*')
+                                    ? 'text-white'
+                                    : 'text-[#7A636B] group-hover:text-[#C82353]' }}"></i>
+                            <div class="flex-1 min-w-0 sidebar-text">
+                                <span class="block text-xs font-semibold">Log Aktivitas</span>
+                                <span class="block text-xs font-normal leading-tight mt-0.5
+                                    {{ request()->routeIs('admin.logs.*') ? 'text-white/80' : 'text-[#7A636B]' }}">
+                                    Riwayat Aktivitas
+                                </span>
+                            </div>
+                        </a>
+                    </nav>
+                </div>
             </div>
         </div>
 
-        <!-- Logout Button Area inside Sidebar -->
+        <!-- Logout -->
         <div class="p-3 border-t border-[#F3DDE1] shrink-0">
             <form action="{{ route('logout') }}" method="POST" data-confirm="logout">
                 @csrf
